@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Coralie Simonis · Psychologue enfants &amp; ados · Thérapie assistée par l'animal · Charneux</title>
   <meta name="description" content="Coralie Simonis, psychologue pour enfants et adolescents à Charneux. Thérapie assistée par l'animal : l'animal comme partenaire du thérapeute.">
+  <meta name="theme-color" content="#fff7ef">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BE">
+  <meta property="og:title" content="Coralie Simonis · Thérapie assistée par l'animal">
+  <meta property="og:description" content="Psychologue pour enfants et adolescents à Charneux. Avec Yellow, Plume, Espoir et toute l'équipe à quatre pattes.">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +23,7 @@
   <div class="wrap">
     <nav aria-label="Navigation principale">
       <a class="logo" href="#accueil"><img src="assets/logo.svg" alt="">Coralie Simonis</a>
-      <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr-only">Menu</span><span></span><span></span></button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="sr-only">Ouvrir le menu</span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
       <div class="navlinks" id="menu">
         <a href="#approche">L'approche</a>
         <a href="#pourquoi">Pourquoi</a>
@@ -32,10 +37,10 @@
 </header>
 
 <main>
-  <!-- 1 · ACCUEIL : travelling (3D provisoire, remplacé ensuite par la vidéo filmée) -->
+  <!-- 1 · ACCUEIL : travelling 3D piloté par le défilement (assets/travelling.js) -->
   <section class="travel" id="accueil">
     <div class="stage">
-      <canvas id="scene" aria-label="Travelling en 3D : Yellow le golden retriever dans son allée, puis Plume, Espoir et les autres lapins dans leur enclos, et enfin les hamsters"></canvas>
+      <canvas id="scene" role="img" aria-label="Travelling en 3D : Yellow le golden retriever dans son allée, puis Plume, Espoir et les autres lapins dans leur enclos, et enfin les hamsters"></canvas>
       <div class="fallback" id="fallback">La 3D n'est pas disponible sur cet appareil.</div>
       <noscript><div class="fallback" style="display:grid">Le travelling 3D ne s'affiche pas dans cet aperçu. Ouvrez la page dans Safari ou Chrome.</div></noscript>
 
@@ -87,7 +92,7 @@
   </section>
 
   <!-- 3 · POURQUOI ÇA MARCHE -->
-  <section class="block wrap" id="pourquoi" style="padding-top:20px">
+  <section class="block wrap pourquoi" id="pourquoi">
     <span class="tagline">Les bienfaits</span>
     <h2 class="big-h">Pourquoi ça marche ?</h2>
     <div class="cards">
@@ -113,7 +118,7 @@
         <li>La socialisation</li>
       </ul></div>
     </div>
-    <p class="quote" style="margin-top:110px">«&nbsp;L'animal ne se nourrit pas d'attentes idéalisées envers les humains. Il les accepte pour ce qu'ils sont et non pas pour ce qu'ils devraient être.&nbsp;»<small>Boris Levinson</small></p>
+    <p class="quote">«&nbsp;L'animal ne se nourrit pas d'attentes idéalisées envers les humains. Il les accepte pour ce qu'ils sont et non pas pour ce qu'ils devraient être.&nbsp;»<small>Boris Levinson</small></p>
   </section>
 
   <!-- 4 · POUR QUI -->
@@ -122,10 +127,10 @@
       <div>
         <span class="tagline">Les publics</span>
         <h2 class="big-h">Pour qui ?</h2>
-        <p style="font-size:24px;font-weight:600;margin-top:24px;max-width:22ch">La thérapie assistée par l'animal s'adresse aux <span class="hl">enfants</span> et aux <span class="hl">adolescents</span>.</p>
+        <p class="audience">La thérapie assistée par l'animal s'adresse aux <span class="hl">enfants</span> et aux <span class="hl">adolescents</span>.</p>
       </div>
       <div>
-        <p style="font-weight:800;font-size:22px;margin-top:8px">Par exemple&nbsp;:</p>
+        <p class="examples-title">Par exemple&nbsp;:</p>
         <ul class="chips">
           <li>Enfants et ados avec des difficultés relationnelles</li>
           <li>Trouble du déficit de l'attention / hyperactivité (TDAH)</li>
@@ -206,8 +211,8 @@
       <span class="tagline">Contact</span>
       <h2>On se rencontre ?</h2>
       <div class="contact-grid">
-        <a class="contact-card" href="tel:+32496267127"><span class="k">Téléphone</span><strong>0496 / 26 71 27</strong><small>Appel ou SMS</small></a>
-        <a class="contact-card" href="mailto:simoniscoralie@gmail.com"><span class="k">E-mail</span><strong>simoniscoralie@gmail.com</strong><small>Réponse dans les meilleurs délais</small></a>
+        <a class="contact-card" href="tel:+32496267127"><span class="k">Téléphone</span><strong>0496 / 26 71 27</strong><small>Appeler</small></a>
+        <a class="contact-card" href="mailto:simoniscoralie@gmail.com"><span class="k">E-mail</span><strong>simoniscoralie@gmail.com</strong><small>Écrire un e-mail</small></a>
         <a class="contact-card" href="https://www.google.com/maps/search/?api=1&amp;query=Hesselles+536B+4654+Charneux+Belgique" target="_blank" rel="noopener"><span class="k">Adresse</span><strong>Hesselles 536 B<br>4654 Charneux</strong><small>et prairies et chemins environnants… · Voir sur la carte ↗</small></a>
       </div>
     </div>
@@ -224,7 +229,7 @@
         <p><span class="todo">N° d'agrément</span></p>
       </div>
       <div>
-        <h4>Le site</h4>
+        <h2 class="foot-title">Le site</h2>
         <ul>
           <li><a href="#approche">L'approche</a></li>
           <li><a href="#pourquoi">Pourquoi ça marche</a></li>
@@ -234,7 +239,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="foot-title">Contact</h2>
         <ul>
           <li><a href="tel:+32496267127">0496 / 26 71 27</a></li>
           <li><a href="mailto:simoniscoralie@gmail.com">simoniscoralie@gmail.com</a></li>
@@ -244,7 +249,7 @@
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> Coralie Simonis</span>
-      <span><a href="#">Mentions légales</a> · <a href="#">Confidentialité</a></span>
+      <span><a href="mentions-legales.html">Mentions légales et confidentialité</a></span>
     </div>
   </div>
 </footer>
@@ -255,10 +260,17 @@
   burger.addEventListener('click', () => {
     const open = burger.getAttribute('aria-expanded') === 'true';
     burger.setAttribute('aria-expanded', String(!open));
+    burger.querySelector('.sr-only').textContent = open ? 'Ouvrir le menu' : 'Fermer le menu';
     menu.classList.toggle('open', !open);
   });
-  menu.addEventListener('click', e => {
-    if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('open'); }
+  const closeMenu = () => {
+    burger.setAttribute('aria-expanded', 'false');
+    burger.querySelector('.sr-only').textContent = 'Ouvrir le menu';
+    menu.classList.remove('open');
+  };
+  menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { closeMenu(); burger.focus(); }
   });
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>

@@ -1,4 +1,5 @@
-// Travelling 3D de la page d'accueil (provisoire : sera remplacé par la vidéo filmée)
+// Travelling 3D de la page d'accueil : la caméra avance dans le décor au rythme du défilement
+// et s'arrête devant chaque animal (Yellow, Plume, Espoir, le 3e lapin, puis les hamsters).
 // Script classique (et non module) pour fonctionner aussi en ouvrant le fichier en local.
 (async () => {
 const fallback = msg => {
@@ -6,6 +7,8 @@ const fallback = msg => {
   f.textContent = msg;
   f.style.display = 'grid';
 };
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const small = Math.min(innerWidth, innerHeight) < 700;
 let THREE;
 try {
   // window.THREE est fourni directement dans la version « fichier unique »
@@ -23,7 +26,7 @@ try {
   fallback("La 3D n'est pas disponible sur cet appareil.");
   return;
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -39,7 +42,7 @@ const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
 scene.add(new THREE.HemisphereLight('#ffffff', '#7ee0c3', 1.6));
 const sun = new THREE.DirectionalLight('#fff1d6', 2.2);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 60 });
 sun.shadow.bias = -0.0005;
 scene.add(sun, sun.target);
@@ -59,9 +62,22 @@ function part(parent, geo, color, { p = [0, 0, 0], s = [1, 1, 1], r = [0, 0, 0],
   parent.add(m);
   return m;
 }
-const sph = (r, w = 24) => new THREE.SphereGeometry(r, w, Math.round(w * .75));
-const cyl = (r1, r2, h) => new THREE.CylinderGeometry(r1, r2, h, 16);
-const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 8, 16);
+// Géométries partagées : une même forme n'est créée qu'une fois
+const geoCache = new Map();
+const cached = (key, make) => geoCache.get(key) || geoCache.set(key, make()).get(key);
+const sph = (r, w = 24) => cached(`s${r}/${w}`, () => new THREE.SphereGeometry(r, w, Math.round(w * .75)));
+const cyl = (r1, r2, h) => cached(`c${r1}/${r2}/${h}`, () => new THREE.CylinderGeometry(r1, r2, h, 16));
+const cap = (r, l) => cached(`p${r}/${l}`, () => new THREE.CapsuleGeometry(r, l, 8, 16));
+const box = (x, y, z) => cached(`b${x}/${y}/${z}`, () => new THREE.BoxGeometry(x, y, z));
+
+// Beaucoup de petits objets identiques (fleurs, paille) : dessinés en une seule fois
+function scatter(geo, color, items) {
+  const mesh = new THREE.InstancedMesh(geo, toon(color), items.length);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1);
+  items.forEach(([x, y, z, ry = 0], i) => mesh.setMatrixAt(i, m.compose(new THREE.Vector3(x, y, z), q.setFromEuler(e.set(0, ry, 0)), one)));
+  scene.add(mesh);
+  return mesh;
+}
 
 // Chemin : légère courbe
 const pathX = z => Math.sin(z * 0.07) * 1.2;
@@ -109,12 +125,13 @@ for (let i = 0; i < 46; i++) {
   scene.add(t);
 }
 const flowerCols = ['#ffffff', '#ff8fb8', '#ffd23f', '#2340ff'];
+const flowers = flowerCols.map(() => []);
 for (let i = 0; i < 220; i++) {
   const z = 10 - rand() * 90;
   const side = rand() > .5 ? 1 : -1;
-  const x = pathX(z) + side * (1.6 + rand() * 7);
-  part(scene, sph(.07, 8), flowerCols[i % 4], { p: [x, .08, z], outline: 0, shadow: false });
+  flowers[i % 4].push([pathX(z) + side * (1.6 + rand() * 7), .08, z]);
 }
+flowers.forEach((items, i) => scatter(sph(.07, 8), flowerCols[i], items));
 for (let i = 0; i < 9; i++) {
   const c = new THREE.Group();
   c.position.set(-30 + rand() * 60, 12 + rand() * 6, -20 - rand() * 60);
@@ -130,38 +147,39 @@ const WOOD = '#c99b62', WOOD_DARK = '#a77a47', PLANK = '#bdb6ad', STRAW = '#ead2
 function pallet(z0, len, side) {
   const g = new THREE.Group();
   const x = pathX(z0) + side * 2.5;
-  for (let i = 0; i < 6; i++) part(g, new THREE.BoxGeometry(.08, .1, len), WOOD, { p: [0, .18 + i * .2, 0], outline: 1.1 });
-  for (const dz of [-len / 2 + .1, 0, len / 2 - .1]) part(g, new THREE.BoxGeometry(.14, 1.3, .14), WOOD_DARK, { p: [0, .65, dz] });
+  for (let i = 0; i < 6; i++) part(g, box(.08, .1, len), WOOD, { p: [0, .18 + i * .2, 0], outline: 1.1 });
+  for (const dz of [-len / 2 + .1, 0, len / 2 - .1]) part(g, box(.14, 1.3, .14), WOOD_DARK, { p: [0, .65, dz] });
   g.position.set(x, 0, z0 - len / 2);
   scene.add(g);
 }
 function plankWall(z0, len, side) {
   const g = new THREE.Group();
   const n = Math.round(len / .32);
-  for (let i = 0; i < n; i++) part(g, new THREE.BoxGeometry(.06, 1.25 + (i % 3) * .04, .3), PLANK, { p: [0, .64, -i * .32], outline: 1.06 });
+  for (let i = 0; i < n; i++) part(g, box(.06, 1.25 + (i % 3) * .04, .3), PLANK, { p: [0, .64, -i * .32], outline: 1.06 });
   g.position.set(pathX(z0) + side * 3.1, 0, z0);
   scene.add(g);
 }
 pallet(-6.5, 5, -1);
 plankWall(-6.5, 5.5, 1);
-for (let i = 0; i < 40; i++) { // brins de paille
-  const z = -6 - rand() * 6, x = pathX(z) + (rand() - .5) * 4.4;
-  part(scene, new THREE.BoxGeometry(.02, .02, .25), STRAW, { p: [x, .03, z], r: [0, rand() * 3, 0], outline: 0, shadow: false });
+const straw = [];
+for (let i = 0; i < 40; i++) { // brins de paille dans l'allée
+  const z = -6 - rand() * 6;
+  straw.push([pathX(z) + (rand() - .5) * 4.4, .03, z, rand() * 3]);
 }
 
-// L'enclos des lapins : clôture basse en bois, gazon, bac de salade, tubes rouges, balle verte, rampe
+// L'enclos des lapins : clôture basse en bois, bac de salade, tubes rouges, balle verte, rampe
 function woodFence(z0, z1, side) {
   for (let z = z0; z >= z1; z -= 1.3) {
     const x = pathX(z) + side * 3.3;
-    part(scene, new THREE.BoxGeometry(.12, .7, .12), WOOD_DARK, { p: [x, .35, z] });
-    if (z - 1.3 >= z1) for (const y of [.25, .55]) part(scene, new THREE.BoxGeometry(.06, .09, 1.3), WOOD, { p: [x, y, z - .65], outline: 1.15 });
+    part(scene, box(.12, .7, .12), WOOD_DARK, { p: [x, .35, z] });
+    if (z - 1.3 >= z1) for (const y of [.25, .55]) part(scene, box(.06, .09, 1.3), WOOD, { p: [x, y, z - .65], outline: 1.15 });
   }
 }
 woodFence(-17, -37, -1); woodFence(-17, -37, 1);
 
 function saladBin(x, z) {
   const g = new THREE.Group();
-  part(g, new THREE.BoxGeometry(.9, .28, .5), '#b8c0c4', { p: [0, .14, 0] });
+  part(g, box(.9, .28, .5), '#b8c0c4', { p: [0, .14, 0] });
   for (let i = 0; i < 9; i++) part(g, sph(.1 + rand() * .04, 10), i % 2 ? '#7fd36a' : '#5cb85a', { p: [(rand() - .5) * .7, .3, (rand() - .5) * .3], s: [1, .55, 1], outline: 1.04 });
   g.position.set(x, 0, z); g.rotation.y = .3;
   scene.add(g);
@@ -177,8 +195,8 @@ function redTubes(x, z) {
 }
 function ramp(x, z) {
   const g = new THREE.Group();
-  part(g, new THREE.BoxGeometry(.5, .05, 1.4), WOOD, { p: [0, .3, 0], r: [.42, 0, 0] });
-  for (let i = 0; i < 6; i++) part(g, new THREE.BoxGeometry(.5, .04, .04), WOOD_DARK, { p: [0, .06 + i * .1, .55 - i * .22], outline: 0 });
+  part(g, box(.5, .05, 1.4), WOOD, { p: [0, .3, 0], r: [.42, 0, 0] });
+  for (let i = 0; i < 6; i++) part(g, box(.5, .04, .04), WOOD_DARK, { p: [0, .06 + i * .1, .55 - i * .22], outline: 0 });
   g.position.set(x, 0, z);
   scene.add(g);
 }
@@ -187,9 +205,10 @@ redTubes(pathX(-29.5) + 2.6, -29.5);
 part(scene, sph(.28), '#9be05a', { p: [pathX(-28.6) + 2.4, .28, -28.6] }); // la balle verte
 ramp(pathX(-33) - 2.6, -33);
 for (let i = 0; i < 60; i++) { // paille dans l'enclos
-  const z = -18 - rand() * 18, x = pathX(z) + (rand() - .5) * 6;
-  part(scene, new THREE.BoxGeometry(.02, .02, .25), STRAW, { p: [x, .03, z], r: [0, rand() * 3, 0], outline: 0, shadow: false });
+  const z = -18 - rand() * 18;
+  straw.push([pathX(z) + (rand() - .5) * 6, .03, z, rand() * 3]);
 }
+scatter(box(.02, .02, .25), STRAW, straw);
 
 // ===== Animaux, d'après leurs vraies caractéristiques =====
 const anims = [];
@@ -263,7 +282,7 @@ function makeLionhead({ fur, mane, earCol, patches = [], seed = 0, size = 1.4 })
   return g;
 }
 const makePlume = () => makeLionhead({
-  fur: '#f4e8d6', mane: '#efe0c8', earCol: '#b7a493', seed: 0, size: 1.25, // 6 mois : un peu plus petite
+  fur: '#f4e8d6', mane: '#efe0c8', earCol: '#b7a493', seed: 0, size: 1.25, // 6 mois : un peu plus petit
   patches: [
     { c: '#3b3030', r: .1, p: [-.1, .68, .36], s: [.6, 1.1, .3] },  // tache sombre sur le visage
     { c: '#a06d47', r: .16, p: [.18, .42, -.05], s: [.6, .7, 1] },  // tache rousse sur le flanc
@@ -380,15 +399,18 @@ resize(); readScroll();
 
 const clock = new THREE.Clock();
 const tmp = new THREE.Vector3();
+let visible = true, running = false;
+
 function frame() {
-  const t = clock.getElapsedTime();
-  current += (target - current) * 0.08;
+  if (!visible || document.hidden) { running = false; return; }
+  const still = reduceMotion.matches;
+  const t = still ? 0 : clock.getElapsedTime();
+  current += (target - current) * (still ? 1 : 0.08);
   const k = current * N;
   const i = Math.min(Math.floor(k), N - 1);
   const u = (i + smoother(k - i)) / N;
   camera.position.copy(camCurve.getPoint(u));
-  // léger mouvement « caméra à l'épaule »
-  camera.position.y += Math.sin(t * .8) * .03;
+  camera.position.y += Math.sin(t * .8) * .03; // léger mouvement « caméra à l'épaule »
   camera.lookAt(tgtCurve.getPoint(u));
 
   sun.position.copy(camera.position).add(tmp.set(6, 12, 4));
@@ -396,20 +418,33 @@ function frame() {
 
   for (const a of anims) a(t);
 
-  // Textes synchronisés
+  // Textes synchronisés avec la caméra
   intro.style.opacity = Math.max(0, 1 - k * 2.2);
   intro.style.transform = `translateY(${-k * 60}px)`;
   intro.style.pointerEvents = k < .3 ? 'auto' : 'none';
   hint.style.opacity = k < .15 ? 1 : 0;
   const near = Math.round(k);
   caps.forEach(c => c.classList.toggle('on', +c.dataset.k === near && Math.abs(k - near) < .3));
-  dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(near, 5)));
+  dots.forEach((d, j) => d.classList.toggle('on', j === Math.min(near, N)));
 
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-frame();
+function start() {
+  if (running || !visible || document.hidden) return;
+  running = true;
+  requestAnimationFrame(frame);
+}
+// On ne calcule rien quand l'accueil n'est pas à l'écran ou que l'onglet est caché (batterie, chauffe)
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }).observe(travel);
+document.addEventListener('visibilitychange', start);
+canvas.addEventListener('webglcontextlost', e => {
+  e.preventDefault();
+  visible = false;
+  fallback("La 3D s'est interrompue. Rechargez la page pour la relancer.");
+});
+start();
 
-// Permet de sauter directement à une étape (aperçus, tests)
-window.__jump = p => { target = current = p; };
+// Aller directement à une étape (0 = début, 1 = fin) : utile pour les aperçus et les tests
+window.__jump = p => { target = current = p; start(); };
 })();
