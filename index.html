@@ -130,15 +130,20 @@ footer a{text-decoration:underline}
 .modal{width:min(820px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1.05fr;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .overlay.show .modal{transform:none}
 .modal .ph{position:relative;overflow:hidden;min-height:480px}
-.modal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);transition:transform 6s ease-out}
+.modal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;transform:scale(1.08);transition:transform 6s ease-out}
 .overlay.show .modal .ph img{transform:scale(1)}
 .modal .ph .tag-offert{left:0;top:22px;padding:10px 14px 9px}
 .modal .ph .tag-offert small{font-size:11px}
 .modal .ph .tag-offert b{font-size:18px}
-.modal .in{padding:34px 34px 28px;display:flex;flex-direction:column}
+.modal .in{padding:30px 34px 26px;display:flex;flex-direction:column}
 .modal .kick{font:700 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--petrole)}
-.modal .kick .deca{color:var(--deca);font:900 italic 13px var(--dk);letter-spacing:0}
-.modal h3{font:800 34px/1.05 var(--sans);letter-spacing:-.8px;margin-top:10px;color:var(--ink)}
+.modal .kick{margin-top:18px}
+.pop-lock{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-right:30px}
+.pop-lock .leo{font:800 italic 30px/.9 var(--sans);color:var(--petrole);letter-spacing:-.5px}
+.pop-lock .leo small{display:block;font-size:16px;font-weight:500;letter-spacing:0}
+.pop-lock .x{font:400 28px/1 var(--sans);color:var(--menthe)}
+.pop-lock .deca{background:var(--deca);color:#fff;font:900 italic 24px/1 var(--dk);padding:10px 12px;letter-spacing:-.01em}
+.modal h3{font:800 32px/1.05 var(--sans);letter-spacing:-.8px;margin-top:6px;color:var(--ink)}
 .modal h3 em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;color:var(--petrole);font-size:46px;line-height:1;letter-spacing:0;margin-top:2px}
 .modal .intro{font:400 15.5px/1.5 var(--sans);color:#3a4a4b;margin-top:12px}
 .offer{display:flex;align-items:center;gap:14px;margin-top:18px;background:var(--grey);border-left:5px solid var(--deca);padding:14px 16px;font-family:var(--dk)}
@@ -170,6 +175,7 @@ footer a{text-decoration:underline}
   .modal .ph{min-height:0;height:180px}
   .modal .in{padding:22px 20px 20px}
   .modal h3{font-size:27px}.modal h3 em{font-size:38px}
+  .pop-lock .leo{font-size:24px}.pop-lock .leo small{font-size:13px}.pop-lock .deca{font-size:19px;padding:8px 10px}.pop-lock{gap:10px}
   .close{background:rgba(255,255,255,.85)}
 }
 </style>
@@ -259,11 +265,12 @@ footer a{text-decoration:underline}
   <div class="modal">
     <button class="close" aria-label="Fermer">×</button>
     <div class="ph">
-      <img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=1000&q=80" alt="Skieurs sur une piste ensoleillée en montagne">
+      <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=1000&q=80" alt="Skieur sur une piste damée sous un grand ciel bleu">
       <div class="tag-offert"><small>Inclus</small><b>Pack offert</b></div>
     </div>
     <div class="in">
-      <div class="kick">Nouveau · Léonard × <span class="deca">DECATHLON</span></div>
+      <div class="pop-lock"><span class="leo"><small>Les voyages</small>Léonard</span><span class="x">×</span><span class="deca">DECATHLON</span></div>
+      <div class="kick">Nouveau · Nos séjours sportifs</div>
       <h3 id="popTitle">Envie de bouger ?<em>On vous équipe.</em></h3>
       <p class="intro">Des séjours sportifs de 3 à 4 jours en petit groupe, encadrés par nos guides. Rando, vélo, kayak, ski…</p>
       <div class="offer"><span class="big">Offert</span><div><b>Votre pack débutant Decathlon</b><span>Déjà équipé ? Sa valeur en bons d'achat.</span></div></div>
