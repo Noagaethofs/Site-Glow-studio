@@ -127,30 +127,32 @@ footer a{text-decoration:underline}
 .overlay{position:fixed;inset:0;background:rgba(16,16,16,.6);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px;opacity:0;transition:opacity .3s}
 .overlay.show{opacity:1}
 .overlay[hidden]{display:none}
-.modal{width:min(900px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:470px;background:var(--ink);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);color:#fff;transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal{width:min(820px,100%);max-height:calc(100vh - 40px);overflow:auto;position:relative;display:grid;grid-template-columns:1fr 1.05fr;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .overlay.show .modal{transform:none}
-/* photo plein cadre : la même que le slide 1 */
-.modal .ph{position:relative;overflow:hidden;min-height:100%;grid-column:2;grid-row:1}
-.modal .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 55%;transform:scale(1.08);transition:transform 6s ease-out}
-.overlay.show .modal .bgp{transform:scale(1)}
-.modal .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,49,51,.35),rgba(25,49,51,0) 25%)}
-.modal .stripe{position:absolute;left:0;bottom:0;width:100%;height:6px;background:linear-gradient(90deg,var(--menthe) 0 68%,var(--deca) 68%);z-index:2}
-.modal .in{position:relative;z-index:1;grid-column:1;grid-row:1;padding:44px 40px 48px;display:flex;flex-direction:column;justify-content:center}
-.modal .in .lockup{align-self:flex-start}
-.modal .lockup{box-shadow:none}
-.modal h3{font:500 44px/1.02 var(--sans);letter-spacing:-1px;margin-top:22px}
-.modal h3 em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;color:#FFD500;font-size:60px;line-height:.9;letter-spacing:0}
-.modal .intro{font:400 17px/1.5 var(--sans);color:rgba(255,255,255,.92);margin-top:14px;max-width:400px}
-.modal .intro .dk-tag{font-size:15px;padding:5px 7px}
-.modal .cta{display:flex;align-items:center;gap:18px;margin-top:28px;flex-wrap:wrap}
-.modal .cta .btn{margin-top:0}
-.modal .from{font:500 14px var(--sans);color:rgba(255,255,255,.9)}
-.modal .from b{font:800 22px var(--sans);color:#fff}
-.modal .meta{font:500 13px var(--dk);color:rgba(255,255,255,.7);margin-top:14px}
-.later{white-space:nowrap;background:none;border:0;color:rgba(255,255,255,.8);font:500 14px var(--dk);text-decoration:underline;cursor:pointer}
-.close{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(16,16,16,.35);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:3}
-.close:hover{background:rgba(16,16,16,.55)}
-@media (prefers-reduced-motion:reduce){.modal,.modal .bgp{transition:none}}
+.modal .ph{position:relative;overflow:hidden;min-height:480px}
+.modal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:scale(1.08);transition:transform 6s ease-out}
+.overlay.show .modal .ph img{transform:scale(1)}
+.modal .ph .tag-offert{left:0;top:22px;padding:10px 14px 9px}
+.modal .ph .tag-offert small{font-size:11px}
+.modal .ph .tag-offert b{font-size:18px}
+.modal .in{padding:34px 34px 28px;display:flex;flex-direction:column}
+.modal .kick{font:700 12.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--petrole)}
+.modal .kick .deca{color:var(--deca);font:900 italic 13px var(--dk);letter-spacing:0}
+.modal h3{font:800 34px/1.05 var(--sans);letter-spacing:-.8px;margin-top:10px;color:var(--ink)}
+.modal h3 em{display:block;font-family:var(--hand);font-style:normal;font-weight:700;color:var(--petrole);font-size:46px;line-height:1;letter-spacing:0;margin-top:2px}
+.modal .intro{font:400 15.5px/1.5 var(--sans);color:#3a4a4b;margin-top:12px}
+.offer{display:flex;align-items:center;gap:14px;margin-top:18px;background:var(--grey);border-left:5px solid var(--deca);padding:14px 16px;font-family:var(--dk)}
+.offer .big{font:900 italic 26px/1 var(--dk);color:var(--deca);flex:none}
+.offer b{display:block;font:800 15px/1.25 var(--dk);color:var(--black)}
+.offer span{display:block;font:500 12.5px/1.4 var(--dk);color:#616161;margin-top:2px}
+.modal .go{display:block;text-align:center;margin-top:20px;padding:14px 20px;font-size:16.5px;border-radius:12px}
+.modal .go:hover{filter:brightness(.96)}
+.modal .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:500 13px var(--dk);color:#616161}
+.modal .foot b{font:800 16px var(--sans);color:var(--ink)}
+.later{background:none;border:0;color:#616161;font:500 13.5px var(--dk);text-decoration:underline;cursor:pointer}
+.close{position:absolute;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:var(--grey);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:3}
+.close:hover{background:var(--line)}
+@media (prefers-reduced-motion:reduce){.modal,.modal .ph img{transition:none}}
 .reopen{position:fixed;left:18px;bottom:18px;z-index:30;background:var(--deca);color:#fff;font:700 14px var(--dk);border:0;padding:12px 16px;cursor:pointer;border-left:4px solid var(--menthe)}
 
 @media (max-width:900px){
@@ -164,13 +166,11 @@ footer a{text-decoration:underline}
   .arrow{display:none}
   .slide h2{font-size:38px}.slide h2 em{font-size:56px}
   .cards,.why{grid-template-columns:1fr 1fr}
-  .modal{grid-template-columns:1fr}
-  .modal .ph{grid-column:1;grid-row:1;height:200px;min-height:0}
-  .modal .shade{background:linear-gradient(0deg,rgba(25,49,51,.5),rgba(25,49,51,0) 40%)}
-  .modal{min-height:0}.modal .ph{height:220px}
-  .modal .in{grid-column:1;grid-row:2;padding:22px 20px 26px}
-  .modal .stripe{position:static;grid-column:1;grid-row:3}
-  .modal h3{font-size:32px}.modal h3 em{display:block;font-size:46px}
+  .modal{grid-template-columns:1fr;max-width:420px}
+  .modal .ph{min-height:0;height:180px}
+  .modal .in{padding:22px 20px 20px}
+  .modal h3{font-size:27px}.modal h3 em{font-size:38px}
+  .close{background:rgba(255,255,255,.85)}
 }
 </style>
 </head>
@@ -258,15 +258,18 @@ footer a{text-decoration:underline}
 <div class="overlay" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle">
   <div class="modal">
     <button class="close" aria-label="Fermer">×</button>
-    <div class="ph"><img class="bgp" src="https://images.unsplash.com/photo-1550486686-a496af34a2d5?auto=format&fit=crop&w=1200&q=80" alt="Groupe de randonneurs face à un lac de montagne"><div class="shade"></div></div>
-    <div class="in">
-      <div class="lockup"><span class="leo"><small>Les voyages</small>Léonard</span><span class="x">×</span><span class="deca">DECATHLON</span></div>
-      <h3 id="popTitle">Le sport, <em>ça se voyage !</em></h3>
-      <p class="intro">Rando, vélo, kayak, ski… Partez 3 à 4 jours en petit groupe, encadrés par nos guides, avec votre <span class="dk-tag">pack Decathlon offert</span></p>
-      <div class="cta"><a class="btn" href="#collab" id="popGo">Découvrir les séjours</a><span class="from">dès <b>450 €</b> /pers.</span><button class="later">Plus tard</button></div>
-      <div class="meta">Départ en autocar de Liège</div>
+    <div class="ph">
+      <img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=1000&q=80" alt="Skieurs sur une piste ensoleillée en montagne">
+      <div class="tag-offert"><small>Inclus</small><b>Pack offert</b></div>
     </div>
-    <div class="stripe"></div>
+    <div class="in">
+      <div class="kick">Nouveau · Léonard × <span class="deca">DECATHLON</span></div>
+      <h3 id="popTitle">Envie de bouger ?<em>On vous équipe.</em></h3>
+      <p class="intro">Des séjours sportifs de 3 à 4 jours en petit groupe, encadrés par nos guides. Rando, vélo, kayak, ski…</p>
+      <div class="offer"><span class="big">Offert</span><div><b>Votre pack débutant Decathlon</b><span>Déjà équipé ? Sa valeur en bons d'achat.</span></div></div>
+      <a class="btn go" href="#collab" id="popGo">Je découvre les séjours</a>
+      <div class="foot"><span>dès <b>450 €</b> /pers.</span><button class="later">Non merci</button></div>
+    </div>
   </div>
 </div>
 <button class="reopen" id="reopen" hidden>Léonard × Decathlon</button>
