@@ -29,6 +29,17 @@
 
 Tous les séjours partent en autocar depuis Liège, avec un guide Léonard et des moniteurs diplômés, en chambre double.
 
+### Mise à jour : nouvelles destinations (validées)
+
+| Séjour | Lieu | Durée | Période | Prix | Transport |
+|---|---|---|---|---|---|
+| Rando : « Entre cascades et glaciers dans l'Oberland bernois » | Suisse, Lauterbrunnen et Grindelwald | 4 j | juin à sept. | 790 € | autocar depuis Liège |
+| Ski : « Mes premières glisses dans les Alpes tyroliennes » | Autriche, région de Kitzbühel | 4 j | janv. à mars | 890 € | autocar depuis Liège |
+| Vélo (vélos classiques, pas électriques) : « Marrakech et le désert d'Agafay à vélo » | Maroc | 4 j | oct. à avril | 850 € | avion depuis la Belgique |
+| Kayak : « Les eaux turquoise du lac d'Annecy » | Haute-Savoie | 4 j | juin à sept. | 590 € | autocar depuis Liège |
+
+Les prix sont des propositions à valider. L'argument 04 devient « Court et dépaysant ».
+
 ## 3. Ce qui est fait sur la page (validé)
 
 1. **Une reproduction de la page d'accueil de voyages-leonard.com :** bandeau du haut, menu, carrousel de 4 slides, puis une section collab avec les 4 cartes de séjours et 4 arguments.
