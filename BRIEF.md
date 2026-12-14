@@ -46,7 +46,7 @@ Les prix sont des propositions à valider. L'argument 04 devient « Court et dé
 2. **Un pop-up à l'ouverture**, environ 0,6 s après l'arrivée. Il présente la collab (« Le sport, ça se voyage. »), trois arguments et un bouton « Découvrir les séjours ». On le ferme avec la croix, « Plus tard », la touche Échap ou un clic à côté. Un petit bouton en bas à gauche permet de le rouvrir.
 3. **Le slide 1 du carrousel est la collab** (validé après plusieurs essais) :
    - une photo en plein écran : un groupe de randonneurs de dos, pris de loin, face à un lac de montagne en lumière chaude ;
-   - un titre dans le style Léonard : « Le sport, » plus « ça se voyage ! » en jaune manuscrit ;
+   - un titre dans le style Léonard : « L'aventure » plus « vous va si bien. » en jaune manuscrit ;
    - une carte blanche « Les voyages Léonard × DECATHLON », avec Decathlon sur un badge bleu ;
    - le texte : « Rando, vélo, kayak, ski… Partez 3 à 4 jours en petit groupe, encadrés par nos guides, avec votre pack Decathlon offert ». **Pas de lieu cité**, et les sports sont des exemples, d'où les points de suspension ;
    - un bouton Léonard vert menthe « Découvrir les séjours », puis « dès 450 € /pers. » ;
