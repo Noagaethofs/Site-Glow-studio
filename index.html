@@ -99,6 +99,13 @@ header{border-bottom:1px solid #eef2f2;background:#fff;position:sticky;top:0;z-i
 /* ---------- section séjours ---------- */
 .wrap{max-width:1280px;margin:0 auto;padding:72px 32px}
 /* section séjours : même disposition que « Quelques idées pour vous évader » */
+.collab-title{text-align:center;margin:0 auto 56px;padding-bottom:44px;border-bottom:1px solid var(--line)}
+.collab-title .kick{font:700 13px/1 var(--dk);letter-spacing:.14em;text-transform:uppercase;color:var(--menthe)}
+.collab-title h2{font:800 72px/1 var(--sans);letter-spacing:-2px;color:var(--petrole);margin-top:14px}
+.collab-title h2 small{display:block;font-weight:500;font-size:.42em;letter-spacing:-.5px;margin-bottom:6px}
+.collab-title h2 .x{font-weight:400;color:var(--menthe);margin:0 .18em}
+.collab-title h2 .deca{color:var(--deca);font-family:var(--dk);font-weight:900;font-style:italic;letter-spacing:-1.5px}
+.collab-title p{font:600 18px/1.5 var(--sans);color:var(--ink);margin-top:16px}
 .trips-head .title{font:500 48px/1.1 var(--sans);color:var(--petrole);letter-spacing:-1px}
 .trips-head .fantaisie{font-size:84px;line-height:.8;letter-spacing:0;margin-left:10px}
 .trips-head p{font:600 16.5px/1.5 var(--sans);color:var(--ink);margin-top:14px;max-width:760px}
@@ -201,6 +208,7 @@ footer a{text-decoration:underline}
   .arrow{display:none}
   .slide h2{font-size:38px}.slide h2 em{font-size:56px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collab-title h2{font-size:clamp(30px,8.6vw,48px);letter-spacing:-1px}.collab-title h2 .deca{letter-spacing:-.5px}.collab-title{margin-bottom:40px;padding-bottom:32px}.collab-title p{font-size:16px}
   .trips-head .title{font-size:34px}.trips-head .fantaisie{font-size:54px}
   .leo-ev .in{grid-template-columns:1fr}.colls a{width:230px}
   .l-title{font-size:32px}.l-title .fantaisie{font-size:66px}
@@ -287,6 +295,11 @@ footer a{text-decoration:underline}
 </div></section>
 
 <section id="collab"><div class="wrap">
+  <div class="collab-title">
+    <div class="kick">Nouveau · La collaboration</div>
+    <h2><small>Les voyages</small>Léonard<span class="x">×</span><span class="deca">Decathlon</span></h2>
+    <p>Nos séjours sportifs, avec votre pack Decathlon offert.</p>
+  </div>
   <div class="trips-head">
     <h2 class="title">Bougez, on s'occupe du <span class="fantaisie">reste</span></h2>
     <p>Des séjours courts pour vivre votre sport dans des lieux d'exception, que vous soyez sportif régulier ou que vous ayez simplement envie de bouger. Un guide Léonard vous accompagne, des moniteurs diplômés vous encadrent et votre pack débutant Decathlon est offert. Déjà équipé ? Vous recevez sa valeur en bons de réduction Decathlon.</p>
