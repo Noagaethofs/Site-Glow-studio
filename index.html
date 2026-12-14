@@ -105,6 +105,9 @@ header{border-bottom:1px solid #eef2f2;background:#fff;position:sticky;top:0;z-i
 .collab-title h2 small{display:block;font-weight:500;font-size:.42em;letter-spacing:-.5px;margin-bottom:6px}
 .collab-title h2 .x{font-weight:400;color:var(--menthe);margin:0 .18em}
 .collab-title h2 .deca{color:var(--deca);font-family:var(--dk);font-weight:900;font-style:italic;letter-spacing:-1.5px}
+.collab-title h2.logos{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:20px}
+.collab-title h2.logos img{width:320px;height:auto;display:block}
+.collab-title h2.logos .x{font:400 56px/1 var(--sans);color:var(--menthe);margin:0}
 .collab-title p{font:600 18px/1.5 var(--sans);color:var(--ink);margin-top:16px}
 .trips-head .title{font:500 48px/1.1 var(--sans);color:var(--petrole);letter-spacing:-1px}
 .trips-head .fantaisie{font-size:84px;line-height:.8;letter-spacing:0;margin-left:10px}
@@ -208,7 +211,7 @@ footer a{text-decoration:underline}
   .arrow{display:none}
   .slide h2{font-size:38px}.slide h2 em{font-size:56px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .collab-title h2{font-size:clamp(30px,8.6vw,48px);letter-spacing:-1px}.collab-title h2 .deca{letter-spacing:-.5px}.collab-title{margin-bottom:40px;padding-bottom:32px}.collab-title p{font-size:16px}
+  .collab-title h2{font-size:clamp(30px,8.6vw,48px);letter-spacing:-1px}.collab-title h2 .deca{letter-spacing:-.5px}.collab-title{margin-bottom:40px;padding-bottom:32px}.collab-title h2.logos{gap:12px}.collab-title h2.logos img{width:38vw;max-width:170px}.collab-title h2.logos .x{font-size:30px}.collab-title p{font-size:16px}
   .trips-head .title{font-size:34px}.trips-head .fantaisie{font-size:54px}
   .leo-ev .in{grid-template-columns:1fr}.colls a{width:230px}
   .l-title{font-size:32px}.l-title .fantaisie{font-size:66px}
@@ -297,7 +300,7 @@ footer a{text-decoration:underline}
 <section id="collab"><div class="wrap">
   <div class="collab-title">
     <div class="kick">Nouveau · La collaboration</div>
-    <h2><small>Les voyages</small>Léonard<span class="x">×</span><span class="deca">Decathlon</span></h2>
+    <h2 class="logos"><img src="images/logo-leonard.png" alt="Les voyages Léonard"><span class="x">×</span><img src="images/logo-decathlon.png" alt="Decathlon"></h2>
     <p>Nos séjours sportifs, avec votre pack Decathlon offert.</p>
   </div>
   <div class="trips-head">
