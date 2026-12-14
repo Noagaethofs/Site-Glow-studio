@@ -33,12 +33,12 @@ Tous les séjours partent en autocar depuis Liège, avec un guide Léonard et de
 
 | Séjour | Lieu | Durée | Période | Prix | Transport |
 |---|---|---|---|---|---|
-| Rando : « Entre cascades et glaciers dans l'Oberland bernois » | Suisse, Lauterbrunnen et Grindelwald | 4 j | juin à sept. | 790 € | autocar depuis Liège |
-| Ski : « Mes premières glisses dans les Alpes tyroliennes » | Autriche, région de Kitzbühel | 4 j | janv. à mars | 890 € | autocar depuis Liège |
-| Vélo (vélos classiques, pas électriques) : « Marrakech et le désert d'Agafay à vélo » | Maroc | 4 j | oct. à avril | 850 € | avion depuis la Belgique |
+| Rando : « Entre cascades et glaciers dans l'Oberland bernois » | Suisse, Lauterbrunnen et Grindelwald | 5 j | juin à sept. | 890 € | autocar depuis Liège |
+| Ski : « Mes premières glisses dans les Alpes tyroliennes » | Autriche, région de Kitzbühel | 5 j | janv. à mars | 990 € | autocar depuis Liège |
+| Vélo (vélos classiques, pas électriques) : « Marrakech et le désert d'Agafay à vélo » | Maroc | 3 j | oct. à avril | 790 € | avion depuis la Belgique |
 | Kayak : « Les eaux turquoise du lac d'Annecy » | Haute-Savoie | 4 j | juin à sept. | 590 € | autocar depuis Liège |
 
-Les prix sont des propositions à valider. L'argument 04 devient « Court et dépaysant ».
+Les prix sont des propositions à valider. L'argument 04 devient « Court et dépaysant ». Le niveau (débutant…) n'est plus affiché sur les cartes. Durées variées de 3 à 5 jours.
 
 ## 3. Ce qui est fait sur la page (validé)
 

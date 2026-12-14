@@ -37,6 +37,7 @@ img{display:block}
 header{border-bottom:1px solid #eef2f2;background:#fff;position:sticky;top:0;z-index:20}
 .nav{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:40px;padding:12px 32px}
 .logo{display:flex;flex-direction:column;line-height:1;color:var(--petrole)}
+.logo img{display:block;width:170px;height:auto}
 .logo small{font-size:15px;font-weight:500;font-style:italic;margin-left:22px}
 .logo b{font-size:28px;font-weight:800;font-style:italic;letter-spacing:-.5px}
 .logo-ph{font-size:9px;color:#9bb;margin-top:3px;font-style:normal;font-weight:400}
@@ -49,10 +50,10 @@ header{border-bottom:1px solid #eef2f2;background:#fff;position:sticky;top:0;z-i
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .slide.on{opacity:1;pointer-events:auto}
 .slide>img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,30,.55),rgba(10,30,30,.1) 60%)}
-.slide .txt{position:absolute;left:max(32px,calc((100vw - 1280px)/2 + 32px));top:150px;color:#fff;max-width:640px}
-.slide h2{font-size:56px;font-weight:500;line-height:1.05;letter-spacing:-1px}
-.slide h2 em{display:block;font-family:var(--hand);font-style:normal;color:#FFD500;font-size:80px;line-height:.95;font-weight:700}
+.slide .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,30,.78),rgba(10,30,30,.45) 40%,rgba(10,30,30,0) 70%)}
+.slide .txt{position:absolute;left:max(32px,calc((100vw - 1280px)/2 + 32px));top:150px;color:#fff;max-width:520px;z-index:2}
+.slide h2{font-size:48px;font-weight:500;line-height:1.05;letter-spacing:-1px}
+.slide h2 em{display:block;font-family:var(--hand);font-style:normal;color:#FFD500;font-size:68px;line-height:.95;font-weight:700}
 .btn{display:inline-block;background:var(--menthe);color:var(--petrole);font-weight:700;padding:11px 20px;border-radius:11px;margin-top:26px;font-size:16px;border:0;cursor:pointer;font-family:var(--sans)}
 
 /* slide collab : Léonard × Decathlon */
@@ -190,7 +191,7 @@ footer a{text-decoration:underline}
 <div class="topbar"><div class="l"><span>Les voyages Léonard</span><span>Léo évasion</span></div>
 <div class="r"><a>Actualités</a><a>Notre histoire</a><a>Jobs</a><a>Presse</a><a>Contact</a></div></div>
 <header><div class="nav">
-  <a class="logo" href="#"><small>Les voyages</small><b>Léonard</b><span class="logo-ph">[emplacement logo officiel]</span></a>
+  <a class="logo" href="#"><img src="images/logo-leonard.png" alt="Les voyages Léonard"></a>
   <nav class="menu"><a>Voyages Léo évasion</a><a>Agences de voyages</a><a>Groupes &amp; Location</a><a>Mobilité publique</a></nav>
 </div></header>
 
@@ -206,26 +207,32 @@ footer a{text-decoration:underline}
       <div class="lockup"><span class="leo"><small>Les voyages</small>Léonard</span><span class="x">×</span><span class="deca">DECATHLON</span></div>
       <div class="new">Nouveau · Nos séjours sportifs</div>
       <h2>Le sport,<em>ça se voyage !</em></h2>
-      <p class="lead">Rando, vélo, kayak, ski… Partez 4 jours en petit groupe, encadrés par nos guides, avec votre <span class="dk-tag">pack Decathlon offert</span></p>
+      <p class="lead">Rando, vélo, kayak, ski… Partez 3 à 5 jours en petit groupe, encadrés par nos guides, avec votre <span class="dk-tag">pack Decathlon offert</span></p>
       <div class="cta"><a class="btn" href="#collab">Découvrir les séjours</a><span class="from">dès <b>590 €</b> /pers.</span></div>
     </div>
     <div class="stripe"></div>
   </div>
   <!-- 2. Brochure -->
   <div class="slide">
-    <img class="ph" src="images/slide-brochure.jpg" alt="">
+    <img class="ph" src="images/slide-brochure.webp" alt="">
     <div class="veil"></div>
     <div class="txt"><h2>La <em>nouvelle brochure</em>Léo évasion Été 2027 est arrivée !</h2><a class="btn">Téléchargez la nouvelle brochure</a></div>
   </div>
+  <!-- 3. Dimanche des Vacances -->
+  <div class="slide">
+    <img class="ph" src="images/slide-dimanche-vacances.webp" alt="">
+    <div class="veil"></div>
+    <div class="txt"><h2>Dimanche des<em>Vacances</em>à Marche</h2><a class="btn">Préparez votre visite</a></div>
+  </div>
   <!-- 3. Kirghizistan -->
   <div class="slide">
-    <img class="ph" src="images/slide-kirghizistan.jpg" alt="">
+    <img class="ph" src="images/slide-kirghizistan.webp" alt="">
     <div class="veil"></div>
     <div class="txt"><h2>Des sommets à gravir,<em>une aventure partagée</em></h2><a class="btn">Partez en groupe au Kirghizistan</a></div>
   </div>
   <!-- 4. Histoire -->
   <div class="slide">
-    <img class="ph" src="images/slide-histoire.jpg" alt="">
+    <img class="ph" src="images/slide-histoire.webp" alt="">
     <div class="veil"></div>
     <div class="txt"><h2>Depuis toujours,<em>le voyage nous rassemble</em></h2><a class="btn">Découvrez notre histoire</a></div>
   </div>
@@ -242,23 +249,23 @@ footer a{text-decoration:underline}
   </div></div>
   <div class="cards">
     <a class="card"><div class="im"><img loading="lazy" src="images/rando-grindelwald.jpg" alt="Alpage et chalets face à l'Eiger, près de Grindelwald"><span class="lbl">Pack rando offert</span></div><div class="bd">
-      <span class="sport">Randonnée · Débutant</span><h3>Entre cascades et glaciers dans l'Oberland bernois</h3><div class="meta">Suisse · Lauterbrunnen et Grindelwald · 4 jours · juin à septembre</div>
-      <div class="row"><span class="price">790 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
-    <a class="card"><div class="im"><img loading="lazy" src="images/ski-alpes.jpg" alt="Skieur sur une piste damée sous un grand ciel bleu"><span class="lbl">Pack ski offert</span></div><div class="bd">
-      <span class="sport">Ski · Grand débutant</span><h3>Mes premières glisses dans les Alpes tyroliennes</h3><div class="meta">Autriche · région de Kitzbühel · 4 jours · janvier à mars</div>
+      <span class="sport">Randonnée</span><h3>Entre cascades et glaciers dans l'Oberland bernois</h3><div class="meta">Suisse · Lauterbrunnen et Grindelwald · 5 jours · juin à septembre</div>
       <div class="row"><span class="price">890 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
+    <a class="card"><div class="im"><img loading="lazy" src="images/ski-alpes.jpg" alt="Skieur sur une piste damée sous un grand ciel bleu"><span class="lbl">Pack ski offert</span></div><div class="bd">
+      <span class="sport">Ski</span><h3>Mes premières glisses dans les Alpes tyroliennes</h3><div class="meta">Autriche · région de Kitzbühel · 5 jours · janvier à mars</div>
+      <div class="row"><span class="price">990 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
     <a class="card"><div class="im"><img loading="lazy" src="images/velo-maroc.jpg" alt="Ksar en terre au Maroc, au coucher du soleil"><span class="lbl">Pack vélo offert</span></div><div class="bd">
-      <span class="sport">Vélo · Débutant</span><h3>Marrakech et le désert d'Agafay à vélo</h3><div class="meta">Maroc · vol depuis la Belgique · 4 jours · octobre à avril</div>
-      <div class="row"><span class="price">850 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
+      <span class="sport">Vélo</span><h3>Marrakech et le désert d'Agafay à vélo</h3><div class="meta">Maroc · vol depuis la Belgique · 3 jours · octobre à avril</div>
+      <div class="row"><span class="price">790 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
     <a class="card"><div class="im"><img loading="lazy" src="images/kayak-annecy.jpg" alt="Kayak sur les eaux turquoise du lac d'Annecy"><span class="lbl">Pack kayak offert</span></div><div class="bd">
-      <span class="sport">Kayak · Débutant</span><h3>Les eaux turquoise du lac d'Annecy</h3><div class="meta">Haute-Savoie · 4 jours · juin à septembre</div>
+      <span class="sport">Kayak</span><h3>Les eaux turquoise du lac d'Annecy</h3><div class="meta">Haute-Savoie · 4 jours · juin à septembre</div>
       <div class="row"><span class="price">590 €<small> /pers.</small></span><span>Voir le séjour</span></div></div></a>
   </div>
   <div class="why">
     <div><span>01</span><b>Matériel offert</b><p>Un pack débutant Decathlon adapté à l'activité, inclus dans le prix.</p></div>
     <div><span>02</span><b>Encadré de A à Z</b><p>Guide Léonard, moniteurs diplômés et niveaux de difficulté clairs.</p></div>
     <div><span>03</span><b>Entre gens de votre âge</b><p>Des petits groupes conviviaux de 12 à 20 personnes.</p></div>
-    <div><span>04</span><b>Court et dépaysant</b><p>4 jours, départ de Liège en autocar, ou en avion pour le Maroc. Compatible avec votre agenda.</p></div>
+    <div><span>04</span><b>Court et dépaysant</b><p>3 à 5 jours, départ de Liège en autocar, ou en avion pour le Maroc. Compatible avec votre agenda.</p></div>
   </div>
 </div></section>
 
@@ -276,7 +283,7 @@ footer a{text-decoration:underline}
       <div class="pop-lock"><img class="lg-leo" src="images/logo-leonard.png" alt="Les voyages Léonard"><span class="x">×</span><img class="lg-deca" src="images/logo-decathlon.png" alt="Decathlon"></div>
       <div class="kick">Nouveau · Nos séjours sportifs</div>
       <h3 id="popTitle">L'aventure<em>vous va si bien.</em></h3>
-      <p class="intro">Des séjours sportifs de 4 jours en petit groupe, encadrés par nos guides. Rando, vélo, kayak, ski…</p>
+      <p class="intro">Des séjours sportifs de 3 à 5 jours en petit groupe, encadrés par nos guides. Rando, vélo, kayak, ski…</p>
       <div class="offer"><span class="big">Offert</span><div><b>Votre pack débutant Decathlon</b><span>Déjà équipé ? Sa valeur en bons d'achat.</span></div></div>
       <a class="btn go" href="#collab" id="popGo">Je découvre les séjours</a>
       <div class="foot"><span>dès <b>590 €</b> /pers.</span><button class="later">Non merci</button></div>
