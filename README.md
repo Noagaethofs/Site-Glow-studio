@@ -11,3 +11,4 @@ Maquette étudiante (HELMo) : site **Les voyages Léonard × Decathlon**. Projet
 
 - `v2/index.html` : reprise de la page d'accueil réelle des Voyages Léonard (bannière, Léo évasion, vrais voyages, agences, groupes, actualités, contact, newsletter, pied de page), avec un pop-up teaser qui reproduit l'affiche « On a quelque chose à vous annoncer… ». Garder le dossier `v2/images/` à côté.
 - `Leonard - version 2 pop-up affiche.html` : la même page en un seul fichier (images incluses).
+- Artefact de la version 2 (privé au départ) : https://claude.ai/artifact/BRCBVuVsWWfcdLCZyZW2xZ
